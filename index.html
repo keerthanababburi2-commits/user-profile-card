@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card Generator | Create Your Digital Identity</title>
+  <meta name="description" content="Generate a stunning profile card by filling out your details. Customize your name, bio, skills, and social links to create a beautiful digital identity card." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background particles -->
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">ProfileForge</span>
+      </div>
+      <p class="header-tagline">Craft your digital identity in seconds</p>
+    </header>
+
+    <!-- Main two-column layout -->
+    <main class="main-layout" id="main">
+
+      <!-- LEFT: Form Panel -->
+      <section class="form-panel" aria-label="Profile input form">
+        <div class="panel-header">
+          <h1 class="panel-title">Build Your Profile</h1>
+          <p class="panel-subtitle">Fill in your details below and watch your card come to life.</p>
+        </div>
+
+        <form id="profileForm" novalidate>
+
+          <!-- Theme Selector -->
+          <div class="form-group theme-group">
+            <label class="form-label">Choose a Theme</label>
+            <div class="theme-selector" id="themeSelector" role="radiogroup" aria-label="Card theme">
+              <button type="button" class="theme-btn active" data-theme="cosmic" id="theme-cosmic" aria-pressed="true">
+                <span class="theme-swatch cosmic-swatch"></span>
+                <span>Cosmic</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="aurora" id="theme-aurora" aria-pressed="false">
+                <span class="theme-swatch aurora-swatch"></span>
+                <span>Aurora</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="ember" id="theme-ember" aria-pressed="false">
+                <span class="theme-swatch ember-swatch"></span>
+                <span>Ember</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="ocean" id="theme-ocean" aria-pressed="false">
+                <span class="theme-swatch ocean-swatch"></span>
+                <span>Ocean</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Basic Info -->
+          <div class="form-section">
+            <h2 class="section-label">Basic Info</h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Full Name <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input class="form-input" type="text" id="name" name="name"
+                    placeholder="e.g. Alexandra Chen" maxlength="60" required
+                    autocomplete="name" />
+                </div>
+                <span class="field-error" id="name-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="title">Job Title / Role</label>
+                <div class="input-wrap">
+                  <span class="input-icon">💼</span>
+                  <input class="form-input" type="text" id="title" name="title"
+                    placeholder="e.g. Full-Stack Engineer" maxlength="60"
+                    autocomplete="organization-title" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bio">Bio</label>
+              <div class="textarea-wrap">
+                <textarea class="form-input form-textarea" id="bio" name="bio"
+                  placeholder="Tell the world a little about yourself…" maxlength="300"
+                  rows="3"></textarea>
+                <span class="char-counter" id="bioCounter">0 / 300</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="imageUrl">Profile Image URL</label>
+              <div class="input-wrap">
+                <span class="input-icon">🖼️</span>
+                <input class="form-input" type="url" id="imageUrl" name="imageUrl"
+                  placeholder="https://example.com/your-photo.jpg" />
+              </div>
+              <p class="field-hint">Leave blank to use generated initials avatar.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="location">Location</label>
+              <div class="input-wrap">
+                <span class="input-icon">📍</span>
+                <input class="form-input" type="text" id="location" name="location"
+                  placeholder="e.g. San Francisco, CA" maxlength="50" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="form-section">
+            <h2 class="section-label">Skills</h2>
+            <div class="form-group">
+              <label class="form-label" for="skills">Skills <span class="hint-small">(comma-separated, max 8)</span></label>
+              <div class="input-wrap">
+                <span class="input-icon">⚡</span>
+                <input class="form-input" type="text" id="skills" name="skills"
+                  placeholder="e.g. React, TypeScript, Node.js, UI/UX" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="form-section">
+            <h2 class="section-label">Social Links</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="twitter">Twitter / X</label>
+                <div class="input-wrap">
+                  <span class="input-icon social-icon twitter-icon">𝕏</span>
+                  <input class="form-input" type="text" id="twitter" name="twitter"
+                    placeholder="username (no @)" maxlength="50" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="github">GitHub</label>
+                <div class="input-wrap">
+                  <span class="input-icon">🐱</span>
+                  <input class="form-input" type="text" id="github" name="github"
+                    placeholder="username" maxlength="50" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="website">Website / Portfolio</label>
+              <div class="input-wrap">
+                <span class="input-icon">🌐</span>
+                <input class="form-input" type="url" id="website" name="website"
+                  placeholder="https://yoursite.com" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-actions">
+            <button type="submit" class="btn-generate" id="generateBtn">
+              <span class="btn-content">
+                <span class="btn-icon">✦</span>
+                <span class="btn-text">Generate Profile Card</span>
+              </span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="api-status" id="apiStatus" role="status" aria-live="polite"></div>
+
+        </form>
+      </section>
+
+      <!-- RIGHT: Preview Panel -->
+      <section class="preview-panel" aria-label="Profile card preview" id="previewPanel">
+
+        <!-- Empty state -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✦</div>
+          <h2 class="empty-title">Your card awaits</h2>
+          <p class="empty-subtitle">Fill out the form and click <strong>Generate</strong> to see your profile card rendered here in real time.</p>
+          <div class="preview-ghost">
+            <div class="ghost-avatar"></div>
+            <div class="ghost-line long"></div>
+            <div class="ghost-line medium"></div>
+            <div class="ghost-line short"></div>
+            <div class="ghost-tags">
+              <div class="ghost-tag"></div>
+              <div class="ghost-tag"></div>
+              <div class="ghost-tag"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated Card -->
+        <div class="card-container" id="cardContainer" aria-hidden="true">
+
+          <!-- Floating label -->
+          <div class="card-label">Preview</div>
+
+          <!-- The actual Profile Card -->
+          <article class="profile-card" id="profileCard">
+
+            <!-- Card top decoration -->
+            <div class="card-banner" id="cardBanner"></div>
+
+            <!-- Avatar -->
+            <div class="card-avatar-wrap" id="cardAvatarWrap">
+              <div class="card-avatar" id="cardAvatar">
+                <span class="avatar-initials" id="avatarInitials"></span>
+                <img class="avatar-img" id="avatarImg" src="" alt="" />
+              </div>
+              <div class="avatar-ring" id="avatarRing" aria-hidden="true"></div>
+            </div>
+
+            <!-- Identity -->
+            <div class="card-identity">
+              <h2 class="card-name" id="cardName"></h2>
+              <p class="card-title-role" id="cardTitleRole"></p>
+              <p class="card-location" id="cardLocation">
+                <span class="loc-pin">📍</span>
+                <span id="locationText"></span>
+              </p>
+            </div>
+
+            <!-- Divider -->
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <!-- Bio -->
+            <p class="card-bio" id="cardBio"></p>
+
+            <!-- Skills -->
+            <div class="card-skills" id="cardSkills"></div>
+
+            <!-- Social Links -->
+            <div class="card-socials" id="cardSocials"></div>
+
+            <!-- Footer -->
+            <div class="card-footer">
+              <span class="card-footer-text">Made with ProfileForge ✦</span>
+              <button class="btn-copy" id="copyBtn" title="Copy profile JSON">
+                <span>⎘ Copy JSON</span>
+              </button>
+            </div>
+
+          </article>
+
+          <!-- Actions below card -->
+          <div class="card-actions">
+            <button class="action-btn" id="downloadBtn">
+              ↓ Download Card
+            </button>
+            <button class="action-btn secondary" id="shareBtn">
+              ⤴ Share
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with Vanilla HTML · CSS · JS · ProfileForge © 2025</p>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

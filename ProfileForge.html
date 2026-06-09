@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card Generator | Create Your Digital Identity</title>
+  <meta name="description" content="Generate a stunning profile card by filling out your details. Customize your name, bio, skills, and social links to create a beautiful digital identity card." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* =============================================
+   PROFILE CARD GENERATOR — Master Stylesheet
+   ============================================= */
+:root {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --bg-primary: #09090f;
+  --bg-secondary: #111120;
+  --bg-panel: #13131f;
+  --bg-input: #1a1a2e;
+  --bg-input-focus: #1f1f36;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-focus: rgba(139, 92, 246, 0.6);
+  --text-primary: #f0f0ff;
+  --text-secondary: #9a9abf;
+  --text-muted: #5a5a7a;
+  --accent: #8b5cf6;
+  --accent-glow: rgba(139, 92, 246, 0.35);
+  --accent-2: #ec4899;
+  --cosmic-1: #8b5cf6; --cosmic-2: #6366f1; --cosmic-3: #a78bfa;
+  --aurora-1: #10b981; --aurora-2: #06b6d4; --aurora-3: #34d399;
+  --ember-1: #f59e0b;  --ember-2: #ef4444;  --ember-3: #fbbf24;
+  --ocean-1: #3b82f6;  --ocean-2: #0ea5e9;  --ocean-3: #60a5fa;
+  --theme-1: var(--cosmic-1);
+  --theme-2: var(--cosmic-2);
+  --theme-3: var(--cosmic-3);
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px;
+  --radius-xl: 28px; --radius-full: 9999px;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+body.theme-aurora { --theme-1:var(--aurora-1);--theme-2:var(--aurora-2);--theme-3:var(--aurora-3);--accent:var(--aurora-1);--accent-glow:rgba(16,185,129,0.35);--border-focus:rgba(16,185,129,0.6); }
+body.theme-ember  { --theme-1:var(--ember-1); --theme-2:var(--ember-2); --theme-3:var(--ember-3); --accent:var(--ember-2); --accent-glow:rgba(239,68,68,0.35);  --border-focus:rgba(239,68,68,0.6);  }
+body.theme-ocean  { --theme-1:var(--ocean-1); --theme-2:var(--ocean-2); --theme-3:var(--ocean-3); --accent:var(--ocean-1); --accent-glow:rgba(59,130,246,0.35); --border-focus:rgba(59,130,246,0.6); }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background-color:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;line-height:1.6}
+.bg-particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15;animation:floatParticle linear infinite}
+.p1{width:400px;height:400px;background:var(--cosmic-1);top:-100px;left:-100px;animation-duration:25s}
+.p2{width:300px;height:300px;background:var(--cosmic-2);bottom:10%;right:-50px;animation-duration:30s;animation-delay:-5s}
+.p3{width:250px;height:250px;background:var(--accent-2);top:40%;left:30%;animation-duration:20s;animation-delay:-10s}
+.p4{width:200px;height:200px;background:var(--aurora-1);bottom:-50px;left:20%;animation-duration:35s;animation-delay:-8s}
+.p5{width:180px;height:180px;background:var(--ocean-2);top:20%;right:20%;animation-duration:28s;animation-delay:-15s}
+@keyframes floatParticle{0%{transform:translateY(0) rotate(0deg) scale(1)}33%{transform:translateY(-40px) rotate(120deg) scale(1.1)}66%{transform:translateY(20px) rotate(240deg) scale(.9)}100%{transform:translateY(0) rotate(360deg) scale(1)}}
+.app-wrapper{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 24px 48px}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:28px 0 32px;border-bottom:1px solid var(--border-subtle);margin-bottom:48px;flex-wrap:wrap;gap:12px}
+.header-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.logo-icon{font-size:1.6rem;background:linear-gradient(135deg,var(--theme-1),var(--theme-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pulseStar 3s ease-in-out infinite}
+@keyframes pulseStar{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.15) rotate(20deg)}}
+.header-tagline{color:var(--text-muted);font-size:.875rem}
+.main-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:900px){.main-layout{grid-template-columns:1fr}}
+.form-panel{background:var(--bg-panel);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:36px;backdrop-filter:blur(12px)}
+.panel-header{margin-bottom:32px}
+.panel-title{font-family:var(--font-display);font-size:1.75rem;font-weight:700;letter-spacing:-.03em;background:linear-gradient(135deg,var(--text-primary) 0%,var(--theme-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.panel-subtitle{color:var(--text-secondary);font-size:.9rem}
+.form-section{margin-bottom:28px;padding:20px;background:rgba(255,255,255,.02);border:1px solid var(--border-subtle);border-radius:var(--radius-lg)}
+.section-label{font-family:var(--font-display);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--theme-3);margin-bottom:16px}
+.theme-group{margin-bottom:24px}
+.theme-selector{display:flex;gap:10px;flex-wrap:wrap}
+.theme-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--border-subtle);border-radius:var(--radius-full);background:var(--bg-input);color:var(--text-secondary);font-family:var(--font-body);font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s var(--ease-smooth)}
+.theme-btn:hover{border-color:rgba(255,255,255,.15);color:var(--text-primary);transform:translateY(-1px)}
+.theme-btn.active{border-color:var(--theme-1);background:rgba(139,92,246,.12);color:var(--text-primary);box-shadow:0 0 0 1px var(--theme-1),0 0 12px var(--accent-glow)}
+.theme-swatch{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.cosmic-swatch{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
+.aurora-swatch{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.ember-swatch{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.ocean-swatch{background:linear-gradient(135deg,#3b82f6,#0ea5e9)}
+.form-group{margin-bottom:16px}
+.form-group:last-child{margin-bottom:0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+.form-label{display:block;font-size:.8rem;font-weight:600;color:var(--text-secondary);margin-bottom:8px;letter-spacing:.02em}
+.required{color:var(--accent-2);margin-left:2px}
+.hint-small{font-weight:400;color:var(--text-muted);font-size:.75rem}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-icon{position:absolute;left:14px;font-size:.95rem;pointer-events:none;z-index:1;opacity:.6}
+.social-icon{font-style:normal}
+.twitter-icon{font-size:.85rem}
+.form-input{width:100%;padding:11px 14px 11px 40px;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-md);color:var(--text-primary);font-family:var(--font-body);font-size:.875rem;transition:all .2s var(--ease-smooth);outline:none}
+.form-input::placeholder{color:var(--text-muted)}
+.form-input:focus{border-color:var(--border-focus);background:var(--bg-input-focus);box-shadow:0 0 0 3px var(--accent-glow)}
+.form-input.error{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.2)}
+.textarea-wrap{position:relative}
+.form-textarea{padding:12px 14px;resize:vertical;min-height:90px;font-family:var(--font-body);line-height:1.6}
+.char-counter{position:absolute;bottom:10px;right:12px;font-size:.7rem;color:var(--text-muted);pointer-events:none}
+.field-error{display:block;font-size:.75rem;color:#f87171;margin-top:5px;min-height:18px}
+.field-hint{font-size:.73rem;color:var(--text-muted);margin-top:5px}
+.form-actions{display:flex;align-items:center;gap:12px;margin-top:32px}
+.btn-generate{flex:1;position:relative;padding:14px 28px;background:linear-gradient(135deg,var(--theme-1),var(--theme-2));border:none;border-radius:var(--radius-full);color:#fff;font-family:var(--font-display);font-size:1rem;font-weight:600;cursor:pointer;overflow:hidden;transition:transform .2s var(--ease-bounce),box-shadow .2s var(--ease-smooth),opacity .2s;box-shadow:0 4px 20px var(--accent-glow)}
+.btn-generate::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .2s}
+.btn-generate:hover:not(:disabled)::before{opacity:1}
+.btn-generate:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 30px var(--accent-glow)}
+.btn-generate:active:not(:disabled){transform:translateY(0)}
+.btn-generate:disabled{opacity:.6;cursor:not-allowed}
+.btn-content{display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s}
+.btn-icon{font-size:1.1rem}
+.btn-loader{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.btn-generate.loading .btn-content{opacity:0}
+.btn-generate.loading .btn-loader{display:block}
+.btn-reset{padding:14px 20px;background:transparent;border:1px solid var(--border-subtle);border-radius:var(--radius-full);color:var(--text-secondary);font-family:var(--font-body);font-size:.875rem;cursor:pointer;transition:all .2s var(--ease-smooth)}
+.btn-reset:hover{border-color:rgba(255,255,255,.15);color:var(--text-primary);background:rgba(255,255,255,.04)}
+.api-status{margin-top:16px;font-size:.8rem;color:var(--text-muted);min-height:20px;text-align:center;transition:color .3s}
+.api-status.success{color:#34d399}
+.api-status.error{color:#f87171}
+.preview-panel{position:sticky;top:24px}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 32px;border:1px dashed var(--border-subtle);border-radius:var(--radius-xl);transition:all .4s var(--ease-smooth)}
+.empty-icon{font-size:2.5rem;background:linear-gradient(135deg,var(--theme-1),var(--theme-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px;animation:pulseStar 3s ease-in-out infinite}
+.empty-title{font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)}
+.empty-subtitle{color:var(--text-secondary);font-size:.875rem;max-width:300px;margin-bottom:32px}
+.preview-ghost{width:100%;max-width:260px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ghost-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--bg-input),var(--bg-secondary));animation:ghostPulse 2s ease-in-out infinite}
+.ghost-line{height:10px;border-radius:var(--radius-full);background:var(--bg-input);animation:ghostPulse 2s ease-in-out infinite}
+.ghost-line.long{width:80%;animation-delay:.1s}
+.ghost-line.medium{width:60%;animation-delay:.2s}
+.ghost-line.short{width:40%;animation-delay:.3s}
+.ghost-tags{display:flex;gap:8px}
+.ghost-tag{width:56px;height:22px;border-radius:var(--radius-full);background:var(--bg-input);animation:ghostPulse 2s ease-in-out infinite}
+.ghost-tag:nth-child(2){animation-delay:.15s}
+.ghost-tag:nth-child(3){animation-delay:.3s}
+@keyframes ghostPulse{0%,100%{opacity:.4}50%{opacity:.8}}
+.card-container{display:none;flex-direction:column;align-items:center;gap:16px;animation:fadeSlideIn .5s var(--ease-bounce) both}
+.card-container.visible{display:flex}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.card-label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);align-self:flex-start}
+.profile-card{width:100%;max-width:420px;background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);overflow:hidden;position:relative;transition:transform .3s var(--ease-smooth),box-shadow .3s var(--ease-smooth)}
+.profile-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+.card-banner{height:100px;background:linear-gradient(135deg,var(--theme-1) 0%,var(--theme-2) 50%,var(--theme-3) 100%);position:relative;overflow:hidden}
+.card-banner::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.card-avatar-wrap{position:relative;display:flex;justify-content:center;margin-top:-44px;margin-bottom:14px}
+.card-avatar{width:88px;height:88px;border-radius:50%;border:3px solid var(--bg-secondary);background:linear-gradient(135deg,var(--theme-1),var(--theme-2));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;z-index:2;flex-shrink:0}
+.avatar-initials{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.3);z-index:1}
+.avatar-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:2;opacity:0;transition:opacity .3s var(--ease-smooth)}
+.avatar-img.loaded{opacity:1}
+.avatar-ring{position:absolute;width:98px;height:98px;border-radius:50%;border:2px solid transparent;background:linear-gradient(135deg,var(--theme-1),var(--theme-3)) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;top:50%;left:50%;transform:translate(-50%,-50%);animation:ringRotate 6s linear infinite;z-index:1}
+@keyframes ringRotate{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.card-identity{text-align:center;padding:0 24px;margin-bottom:16px}
+.card-name{font-family:var(--font-display);font-size:1.4rem;font-weight:700;letter-spacing:-.02em;color:var(--text-primary);margin-bottom:4px;word-break:break-word}
+.card-title-role{font-size:.875rem;color:var(--theme-3);font-weight:500;margin-bottom:6px}
+.card-location{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.78rem;color:var(--text-muted)}
+.card-location.hidden{display:none}
+.card-divider{height:1px;background:var(--border-subtle);margin:0 24px 16px}
+.card-bio{padding:0 24px;font-size:.855rem;color:var(--text-secondary);line-height:1.7;text-align:center;margin-bottom:20px;display:none}
+.card-bio.has-content{display:block}
+.card-skills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 24px;margin-bottom:20px}
+.skill-tag{padding:4px 12px;border-radius:var(--radius-full);background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);font-size:.72rem;font-weight:500;color:var(--theme-3);animation:tagAppear .3s var(--ease-bounce) both;transition:all .2s var(--ease-smooth)}
+.skill-tag:hover{background:rgba(139,92,246,.22);transform:translateY(-1px)}
+@keyframes tagAppear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.card-socials{display:flex;justify-content:center;gap:10px;padding:0 24px;margin-bottom:20px;flex-wrap:wrap}
+.social-link{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-full);background:var(--bg-input);border:1px solid var(--border-subtle);color:var(--text-secondary);text-decoration:none;font-size:.75rem;font-weight:500;transition:all .2s var(--ease-smooth)}
+.social-link:hover{border-color:var(--theme-1);color:var(--theme-3);background:rgba(139,92,246,.1);transform:translateY(-1px)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-top:1px solid var(--border-subtle);background:rgba(255,255,255,.02)}
+.card-footer-text{font-size:.7rem;color:var(--text-muted);font-weight:500}
+.btn-copy{background:none;border:1px solid var(--border-subtle);border-radius:var(--radius-full);color:var(--text-muted);font-size:.7rem;padding:5px 10px;cursor:pointer;transition:all .2s var(--ease-smooth);font-family:var(--font-body)}
+.btn-copy:hover{border-color:var(--theme-1);color:var(--theme-3)}
+.card-actions{display:flex;gap:12px}
+.action-btn{flex:1;padding:11px 20px;border-radius:var(--radius-full);border:1px solid var(--theme-1);background:linear-gradient(135deg,var(--theme-1),var(--theme-2));color:#fff;font-family:var(--font-body);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s var(--ease-bounce)}
+.action-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--accent-glow)}
+.action-btn.secondary{background:transparent;border-color:var(--border-subtle);color:var(--text-secondary)}
+.action-btn.secondary:hover{border-color:var(--theme-1);color:var(--theme-3);background:rgba(139,92,246,.08);box-shadow:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg-panel);border:1px solid var(--border-subtle);border-radius:var(--radius-full);padding:12px 24px;font-size:.85rem;color:var(--text-primary);z-index:1000;opacity:0;transition:all .35s var(--ease-bounce);white-space:nowrap;backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{border-color:rgba(52,211,153,.4);color:#34d399}
+.toast.error{border-color:rgba(248,113,113,.4);color:#f87171}
+.site-footer{margin-top:60px;text-align:center;padding:24px 0;border-top:1px solid var(--border-subtle);color:var(--text-muted);font-size:.78rem}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-primary)}
+::-webkit-scrollbar-thumb{background:var(--border-subtle);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.15)}
+</style>
+</head>
+<body>
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle p1"></div><div class="particle p2"></div>
+    <div class="particle p3"></div><div class="particle p4"></div><div class="particle p5"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <header class="site-header">
+      <div class="header-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">ProfileForge</span>
+      </div>
+      <p class="header-tagline">Craft your digital identity in seconds</p>
+    </header>
+
+    <main class="main-layout" id="main">
+      <!-- LEFT: Form Panel -->
+      <section class="form-panel" aria-label="Profile input form">
+        <div class="panel-header">
+          <h1 class="panel-title">Build Your Profile</h1>
+          <p class="panel-subtitle">Fill in your details below and watch your card come to life.</p>
+        </div>
+        <form id="profileForm" novalidate>
+          <!-- Theme -->
+          <div class="form-group theme-group">
+            <label class="form-label">Choose a Theme</label>
+            <div class="theme-selector" id="themeSelector" role="radiogroup" aria-label="Card theme">
+              <button type="button" class="theme-btn active" data-theme="cosmic" id="theme-cosmic" aria-pressed="true"><span class="theme-swatch cosmic-swatch"></span><span>Cosmic</span></button>
+              <button type="button" class="theme-btn" data-theme="aurora" id="theme-aurora" aria-pressed="false"><span class="theme-swatch aurora-swatch"></span><span>Aurora</span></button>
+              <button type="button" class="theme-btn" data-theme="ember" id="theme-ember" aria-pressed="false"><span class="theme-swatch ember-swatch"></span><span>Ember</span></button>
+              <button type="button" class="theme-btn" data-theme="ocean" id="theme-ocean" aria-pressed="false"><span class="theme-swatch ocean-swatch"></span><span>Ocean</span></button>
+            </div>
+          </div>
+          <!-- Basic Info -->
+          <div class="form-section">
+            <h2 class="section-label">Basic Info</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Full Name <span class="required">*</span></label>
+                <div class="input-wrap"><span class="input-icon">👤</span><input class="form-input" type="text" id="name" name="name" placeholder="e.g. Alexandra Chen" maxlength="60" required autocomplete="name" /></div>
+                <span class="field-error" id="name-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="title">Job Title / Role</label>
+                <div class="input-wrap"><span class="input-icon">💼</span><input class="form-input" type="text" id="title" name="title" placeholder="e.g. Full-Stack Engineer" maxlength="60" autocomplete="organization-title" /></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bio">Bio</label>
+              <div class="textarea-wrap"><textarea class="form-input form-textarea" id="bio" name="bio" placeholder="Tell the world a little about yourself…" maxlength="300" rows="3"></textarea><span class="char-counter" id="bioCounter">0 / 300</span></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="imageUrl">Profile Image URL</label>
+              <div class="input-wrap"><span class="input-icon">🖼️</span><input class="form-input" type="url" id="imageUrl" name="imageUrl" placeholder="https://example.com/your-photo.jpg" /></div>
+              <p class="field-hint">Leave blank to use generated initials avatar.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="location">Location</label>
+              <div class="input-wrap"><span class="input-icon">📍</span><input class="form-input" type="text" id="location" name="location" placeholder="e.g. San Francisco, CA" maxlength="50" /></div>
+            </div>
+          </div>
+          <!-- Skills -->
+          <div class="form-section">
+            <h2 class="section-label">Skills</h2>
+            <div class="form-group">
+              <label class="form-label" for="skills">Skills <span class="hint-small">(comma-separated, max 8)</span></label>
+              <div class="input-wrap"><span class="input-icon">⚡</span><input class="form-input" type="text" id="skills" name="skills" placeholder="e.g. React, TypeScript, Node.js, UI/UX" /></div>
+            </div>
+          </div>
+          <!-- Socials -->
+          <div class="form-section">
+            <h2 class="section-label">Social Links</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="twitter">Twitter / X</label>
+                <div class="input-wrap"><span class="input-icon social-icon twitter-icon">𝕏</span><input class="form-input" type="text" id="twitter" name="twitter" placeholder="username (no @)" maxlength="50" /></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="github">GitHub</label>
+                <div class="input-wrap"><span class="input-icon">🐱</span><input class="form-input" type="text" id="github" name="github" placeholder="username" maxlength="50" /></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="website">Website / Portfolio</label>
+              <div class="input-wrap"><span class="input-icon">🌐</span><input class="form-input" type="url" id="website" name="website" placeholder="https://yoursite.com" /></div>
+            </div>
+          </div>
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn-generate" id="generateBtn">
+              <span class="btn-content"><span class="btn-icon">✦</span><span class="btn-text">Generate Profile Card</span></span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+          </div>
+          <div class="api-status" id="apiStatus" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- RIGHT: Preview Panel -->
+      <section class="preview-panel" aria-label="Profile card preview" id="previewPanel">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✦</div>
+          <h2 class="empty-title">Your card awaits</h2>
+          <p class="empty-subtitle">Fill out the form and click <strong>Generate</strong> to see your profile card rendered here in real time.</p>
+          <div class="preview-ghost">
+            <div class="ghost-avatar"></div>
+            <div class="ghost-line long"></div><div class="ghost-line medium"></div><div class="ghost-line short"></div>
+            <div class="ghost-tags"><div class="ghost-tag"></div><div class="ghost-tag"></div><div class="ghost-tag"></div></div>
+          </div>
+        </div>
+
+        <div class="card-container" id="cardContainer" aria-hidden="true">
+          <div class="card-label">Preview</div>
+          <article class="profile-card" id="profileCard">
+            <div class="card-banner" id="cardBanner"></div>
+            <div class="card-avatar-wrap" id="cardAvatarWrap">
+              <div class="card-avatar" id="cardAvatar">
+                <span class="avatar-initials" id="avatarInitials"></span>
+                <img class="avatar-img" id="avatarImg" src="" alt="" />
+              </div>
+              <div class="avatar-ring" id="avatarRing" aria-hidden="true"></div>
+            </div>
+            <div class="card-identity">
+              <h2 class="card-name" id="cardName"></h2>
+              <p class="card-title-role" id="cardTitleRole"></p>
+              <p class="card-location" id="cardLocation"><span class="loc-pin">📍</span><span id="locationText"></span></p>
+            </div>
+            <div class="card-divider" aria-hidden="true"></div>
+            <p class="card-bio" id="cardBio"></p>
+            <div class="card-skills" id="cardSkills"></div>
+            <div class="card-socials" id="cardSocials"></div>
+            <div class="card-footer">
+              <span class="card-footer-text">Made with ProfileForge ✦</span>
+              <button class="btn-copy" id="copyBtn" title="Copy profile JSON"><span>⎘ Copy JSON</span></button>
+            </div>
+          </article>
+          <div class="card-actions">
+            <button class="action-btn" id="downloadBtn">↓ Download Card</button>
+            <button class="action-btn secondary" id="shareBtn">⤴ Share</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with Vanilla HTML · CSS · JS · ProfileForge © 2025</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<script>
+'use strict';
+const form=document.getElementById('profileForm'),generateBtn=document.getElementById('generateBtn'),resetBtn=document.getElementById('resetBtn'),apiStatus=document.getElementById('apiStatus'),themeSelector=document.getElementById('themeSelector'),emptyState=document.getElementById('emptyState'),cardContainer=document.getElementById('cardContainer'),avatarInitials=document.getElementById('avatarInitials'),avatarImg=document.getElementById('avatarImg'),cardName=document.getElementById('cardName'),cardTitleRole=document.getElementById('cardTitleRole'),cardLocation=document.getElementById('cardLocation'),locationText=document.getElementById('locationText'),cardBio=document.getElementById('cardBio'),cardSkills=document.getElementById('cardSkills'),cardSocials=document.getElementById('cardSocials'),copyBtn=document.getElementById('copyBtn'),downloadBtn=document.getElementById('downloadBtn'),shareBtn=document.getElementById('shareBtn'),toast=document.getElementById('toast'),bioCounter=document.getElementById('bioCounter');
+let currentProfile=null,selectedTheme='cosmic',toastTimeout=null;
+const THEME_CLASS_MAP={cosmic:'',aurora:'theme-aurora',ember:'theme-ember',ocean:'theme-ocean'};
+const SKILL_COLORS={cosmic:{bg:'rgba(139,92,246,0.12)',border:'rgba(139,92,246,0.30)',text:'#a78bfa'},aurora:{bg:'rgba(16,185,129,0.12)',border:'rgba(16,185,129,0.30)',text:'#34d399'},ember:{bg:'rgba(239,68,68,0.12)',border:'rgba(239,68,68,0.30)',text:'#fbbf24'},ocean:{bg:'rgba(59,130,246,0.12)',border:'rgba(59,130,246,0.30)',text:'#60a5fa'}};
+
+function applyTheme(t){selectedTheme=t;document.body.classList.remove('theme-aurora','theme-ember','theme-ocean');const c=THEME_CLASS_MAP[t];if(c)document.body.classList.add(c);document.querySelectorAll('.theme-btn').forEach(b=>{const a=b.dataset.theme===t;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a?'true':'false')});if(currentProfile)renderSkillTags(currentProfile.skills)}
+themeSelector.addEventListener('click',e=>{const b=e.target.closest('.theme-btn');if(b)applyTheme(b.dataset.theme)});
+document.getElementById('bio').addEventListener('input',function(){bioCounter.textContent=`${this.value.length} / 300`;bioCounter.style.color=this.value.length>250?'#f87171':''});
+
+function validateForm(){const n=document.getElementById('name'),e=document.getElementById('name-error');if(!n.value.trim()){n.classList.add('error');e.textContent='Full name is required.';n.focus();return false}n.classList.remove('error');e.textContent='';return true}
+document.getElementById('name').addEventListener('input',function(){if(this.value.trim()){this.classList.remove('error');document.getElementById('name-error').textContent=''}});
+
+function processProfileData(raw){return new Promise((resolve,reject)=>{setTimeout(()=>{const name=raw.name.trim();if(!name){reject(new Error('Name is required.'));return}const profile={id:`profile_${Date.now()}`,name,title:raw.title.trim()||'No title provided',bio:raw.bio.trim()||'',imageUrl:raw.imageUrl.trim()||null,location:raw.location.trim()||null,skills:raw.skills?raw.skills.split(',').map(s=>s.trim()).filter(s=>s.length>0).slice(0,8):[],socials:{twitter:raw.twitter?raw.twitter.trim().replace(/^@/,''):null,github:raw.github?raw.github.trim():null,website:raw.website?raw.website.trim():null},theme:raw.theme,initials:name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2),generatedAt:new Date().toISOString()};resolve({success:true,profile})},700)})}
+
+form.addEventListener('submit',async e=>{e.preventDefault();if(!validateForm()){showToast('Please fix the errors before continuing.','error');return}
+const raw={name:document.getElementById('name').value,title:document.getElementById('title').value,bio:document.getElementById('bio').value,imageUrl:document.getElementById('imageUrl').value,location:document.getElementById('location').value,skills:document.getElementById('skills').value,twitter:document.getElementById('twitter').value,github:document.getElementById('github').value,website:document.getElementById('website').value,theme:selectedTheme};
+setLoading(true);setApiStatus('','');
+try{const data=await processProfileData(raw);currentProfile=data.profile;renderProfileCard(currentProfile);setApiStatus(`✓ Profile generated · ID: ${data.profile.id}`,'success');showToast('Profile card generated! 🎉','success')}catch(err){setApiStatus(`✗ ${err.message}`,'error');showToast(err.message,'error')}finally{setLoading(false)}});
+
+function renderProfileCard(p){cardName.textContent=p.name;cardTitleRole.textContent=p.title!=='No title provided'?p.title:'';if(p.location){locationText.textContent=p.location;cardLocation.classList.remove('hidden')}else{cardLocation.classList.add('hidden')}if(p.bio){cardBio.textContent=p.bio;cardBio.classList.add('has-content')}else{cardBio.classList.remove('has-content')}avatarInitials.textContent=p.initials;if(p.imageUrl){avatarImg.src=p.imageUrl;avatarImg.alt=`${p.name}'s profile picture`;avatarImg.classList.remove('loaded');avatarImg.onload=()=>avatarImg.classList.add('loaded');avatarImg.onerror=()=>avatarImg.classList.remove('loaded')}else{avatarImg.src='';avatarImg.classList.remove('loaded')}renderSkillTags(p.skills);renderSocials(p.socials);emptyState.style.display='none';cardContainer.style.display='flex';cardContainer.classList.add('visible');cardContainer.setAttribute('aria-hidden','false');if(window.innerWidth<900)cardContainer.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function renderSkillTags(skills){cardSkills.innerHTML='';if(!skills||!skills.length)return;const colors=SKILL_COLORS[selectedTheme]||SKILL_COLORS.cosmic;skills.forEach((s,i)=>{const t=document.createElement('span');t.className='skill-tag';t.textContent=s;t.style.animationDelay=`${i*60}ms`;t.style.background=colors.bg;t.style.borderColor=colors.border;t.style.color=colors.text;cardSkills.appendChild(t)})}
+function renderSocials(s){cardSocials.innerHTML='';[{key:'twitter',label:'𝕏 Twitter',href:v=>`https://twitter.com/${v}`},{key:'github',label:'🐱 GitHub',href:v=>`https://github.com/${v}`},{key:'website',label:'🌐 Website',href:v=>v.startsWith('http')?v:`https://${v}`}].forEach(({key,label,href})=>{if(!s[key])return;const a=document.createElement('a');a.className='social-link';a.href=href(s[key]);a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;cardSocials.appendChild(a)})}
+function setLoading(l){generateBtn.disabled=l;generateBtn.classList.toggle('loading',l)}
+function setApiStatus(msg,type){apiStatus.textContent=msg;apiStatus.className=`api-status ${type}`}
+
+resetBtn.addEventListener('click',()=>{form.reset();bioCounter.textContent='0 / 300';bioCounter.style.color='';document.getElementById('name').classList.remove('error');document.getElementById('name-error').textContent='';setApiStatus('','');emptyState.style.display='';cardContainer.style.display='none';cardContainer.classList.remove('visible');cardContainer.setAttribute('aria-hidden','true');currentProfile=null;showToast('Form reset.','')});
+
+copyBtn.addEventListener('click',()=>{if(!currentProfile)return;const j=JSON.stringify(currentProfile,null,2);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(j).then(()=>showToast('Profile JSON copied! 📋','success')).catch(()=>fallbackCopy(j))}else fallbackCopy(j)});
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('Profile JSON copied! 📋','success')}
+
+downloadBtn.addEventListener('click',()=>{if(!currentProfile)return;showToast('Preparing download…','');try{const T={cosmic:{g1:'#8b5cf6',g2:'#6366f1',g3:'#a78bfa',sb:'rgba(139,92,246,.15)',sc:'#a78bfa'},aurora:{g1:'#10b981',g2:'#06b6d4',g3:'#34d399',sb:'rgba(16,185,129,.15)',sc:'#34d399'},ember:{g1:'#f59e0b',g2:'#ef4444',g3:'#fbbf24',sb:'rgba(239,68,68,.15)',sc:'#fbbf24'},ocean:{g1:'#3b82f6',g2:'#0ea5e9',g3:'#60a5fa',sb:'rgba(59,130,246,.15)',sc:'#60a5fa'}}[selectedTheme]||{g1:'#8b5cf6',g2:'#6366f1',g3:'#a78bfa',sb:'rgba(139,92,246,.15)',sc:'#a78bfa'};const p=currentProfile;const av=p.imageUrl?`<img src="${p.imageUrl}" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #13131f;" onerror="this.style.display='none'">`:`<div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,${T.g1},${T.g2});display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:#fff;border:3px solid #13131f;">${p.initials}</div>`;const sk=p.skills.map(s=>`<span style="padding:4px 12px;border-radius:999px;background:${T.sb};border:1px solid ${T.sc}55;color:${T.sc};font-size:.72rem;font-weight:500;">${s}</span>`).join('');const so=[p.socials.twitter&&`<a href="https://twitter.com/${p.socials.twitter}" target="_blank" style="color:${T.g3};text-decoration:none;">𝕏 @${p.socials.twitter}</a>`,p.socials.github&&`<a href="https://github.com/${p.socials.github}" target="_blank" style="color:${T.g3};text-decoration:none;">🐱 ${p.socials.github}</a>`,p.socials.website&&`<a href="${p.socials.website}" target="_blank" style="color:${T.g3};text-decoration:none;">🌐 Website</a>`].filter(Boolean).join(' &nbsp;·&nbsp; ');const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${p.name} — Profile Card</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',sans-serif;background:#09090f;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.card{width:380px;background:#13131f;border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden;color:#f0f0ff}.banner{height:100px;background:linear-gradient(135deg,${T.g1},${T.g2},${T.g3})}.body{padding:0 24px 24px;text-align:center}.av{margin-top:-44px;margin-bottom:14px;display:flex;justify-content:center}h2{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:4px}.role{color:${T.g3};font-size:.875rem;margin-bottom:6px}.loc{color:#5a5a7a;font-size:.78rem;margin-bottom:14px}hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin-bottom:14px}.bio{color:#9a9abf;font-size:.855rem;line-height:1.7;margin-bottom:16px}.skills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}.socials{font-size:.78rem;color:#9a9abf;line-height:2}.footer{padding:12px 24px;border-top:1px solid rgba(255,255,255,.07);text-align:center;font-size:.7rem;color:#5a5a7a}</style></head><body><div class="card"><div class="banner"></div><div class="body"><div class="av">${av}</div><h2>${p.name}</h2>${p.title!=='No title provided'?`<p class="role">${p.title}</p>`:''}${p.location?`<p class="loc">📍 ${p.location}</p>`:''}<hr>${p.bio?`<p class="bio">${p.bio}`:''}</p>${p.skills.length?`<div class="skills">${sk}</div>`:''}${so?`<div class="socials">${so}</div>`:''}</div><div class="footer">Made with ProfileForge ✦</div></div></body></html>`;const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${p.name.replace(/\s+/g,'_')}_ProfileCard.html`;a.click();URL.revokeObjectURL(url);showToast('Card downloaded! ↓','success')}catch{showToast('Download failed.','error')}});
+
+shareBtn.addEventListener('click',()=>{if(!currentProfile)return;if(navigator.share){navigator.share({title:`${currentProfile.name} — Profile Card`,text:'Check out my profile card!'}).catch(()=>{})}else{navigator.clipboard.writeText(window.location.href).then(()=>showToast('Link copied!','success'))}});
+
+function showToast(message,type=''){clearTimeout(toastTimeout);toast.textContent=message;toast.className=`toast ${type} show`;toastTimeout=setTimeout(()=>{toast.className=`toast ${type}`},3000)}
+document.getElementById('name').addEventListener('input',function(){if(currentProfile)cardName.textContent=this.value||currentProfile.name});
+</script>
+</body>
+</html>
